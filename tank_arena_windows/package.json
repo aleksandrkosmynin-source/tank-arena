@@ -1,0 +1,32 @@
+{
+  "name": "tank-arena",
+  "version": "1.0.0",
+  "description": "Tank Arena desktop game",
+  "main": "main.js",
+  "author": "Tank Arena",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.tankarena.desktop",
+    "productName": "Tank Arena",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "index.html", "icon.svg", "package.json"],
+    "win": {
+      "target": ["nsis", "portable"],
+      "artifactName": "Tank-Arena-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
