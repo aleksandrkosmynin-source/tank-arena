@@ -33,6 +33,17 @@ const patch = String.raw`
  shopBtn.onclick=()=>{panel.style.display='block';refresh();};
  panel.querySelector('#o2684Close').onclick=()=>panel.style.display='none';
  buy.onclick=()=>{if(wallet.gold<7500){status.textContent='Недостаточно золота. Нужно 7500 🟡.';return;}wallet.gold-=7500;saveWallet();localStorage.setItem(SHOP_KEY,'1');owned=true;refresh();status.textContent='Покупка успешна! Объект 268.4 добавлен в ангар.';};
+ const originalReset=reset;
+ reset=function(){
+  originalReset();
+  if(chosenTank==='Объект 268.4'){
+   Object.assign(player.userData.stats,{hp:1800,armor:240,speed:30/3.6,turn:.72,damage:650,reload:8.5,penetration:310,ammoCapacity:5});
+   player.userData.maxHp=1800;player.userData.hp=1800;player.userData.armor=240;
+   playerHp=1800;playerArmor=240;
+   document.querySelector('#hp').textContent='1800';
+   document.querySelector('#armor').textContent='240';
+  }
+ };
  let glbModel=null,originalChildren=null,modelLoading=false;
  async function loadModel(){
   if(glbModel)return glbModel;
