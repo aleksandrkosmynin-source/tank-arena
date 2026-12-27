@@ -7,7 +7,9 @@
   "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis portable"
+    "dist": "electron-builder --win nsis portable",
+    "prestart": "node patch-object2684.js",
+    "predist": "node patch-object2684.js"
   },
   "devDependencies": {
     "electron": "^34.0.0",
@@ -16,10 +18,20 @@
   "build": {
     "appId": "com.tankarena.desktop",
     "productName": "Tank Arena",
-    "directories": { "output": "dist" },
-    "files": ["main.js", "index.html", "icon.svg", "package.json"],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "icon.svg",
+      "package.json"
+    ],
     "win": {
-      "target": ["nsis", "portable"],
+      "target": [
+        "nsis",
+        "portable"
+      ],
       "artifactName": "Tank-Arena-${version}-${arch}.${ext}"
     },
     "nsis": {
