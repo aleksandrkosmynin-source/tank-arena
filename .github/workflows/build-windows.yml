@@ -1,4 +1,3 @@
-
 name: Build Tank Arena for Windows
 
 on:
@@ -7,10 +6,8 @@ on:
     branches:
       - main
     paths:
-      - 'package.json'
-      - 'main.js'
-      - 'index.html'
-      - 'icon.svg'
+      - 'tank_arena_windows/**'
+      - 'Object2684.glb'
       - '.github/workflows/build-windows.yml'
 
 permissions:
@@ -19,6 +16,9 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: tank_arena_windows
 
     steps:
       - name: Checkout repository
@@ -32,6 +32,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Apply Object 268.4 shop patch
+        run: node patch-object2684.js
+
       - name: Build Windows EXE
         run: npx electron-builder --win nsis portable --publish=never
 
@@ -39,5 +42,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Tank-Arena-Windows
-          path: dist/*.exe
+          path: tank_arena_windows/dist/*.exe
           if-no-files-found: error
