@@ -1,6 +1,6 @@
 {
   "name": "tank-arena",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Tank Arena desktop game with gray hangar",
   "main": "main.js",
   "author": "Tank Arena",
