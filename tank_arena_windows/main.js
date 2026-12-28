@@ -73,6 +73,18 @@ function createWindow() {
   mainWindow.on('closed', () => { mainWindow = null; });
 }
 
+ipcMain.handle('tank-arena:load-model', async (_event, name) => {
+  const allowed = {
+    scene: 'scene (22).glb',
+    tank: 'Object2684.glb'
+  };
+  const fileName = allowed[name];
+  if (!fileName) throw new Error('Запрошена неизвестная 3D-модель.');
+  const base = app.isPackaged ? process.resourcesPath : path.join(__dirname, '..');
+  const modelPath = path.join(base, fileName);
+  const bytes = await fs.promises.readFile(modelPath);
+  return new Uint8Array(bytes);
+});
 ipcMain.handle('tank-arena:check-updates', checkForUpdates);
 ipcMain.handle('tank-arena:download-update', async () => {
   try {
