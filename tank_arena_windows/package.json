@@ -48,6 +48,12 @@
         "repo": "tank-arena",
         "releaseType": "release"
       }
+    ],
+    "extraResources": [
+      {
+        "from": "../Object2684.glb",
+        "to": "Object2684.glb"
+      }
     ]
   },
   "dependencies": {
