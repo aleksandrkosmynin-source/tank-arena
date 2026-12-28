@@ -1,7 +1,7 @@
 {
   "name": "tank-arena",
-  "version": "1.0.4",
-  "description": "Tank Arena desktop game with imported 3D hangar",
+  "version": "1.0.5",
+  "description": "Tank Arena desktop game with olive military hangar",
   "main": "main.js",
   "author": "Tank Arena",
   "license": "UNLICENSED",
@@ -18,15 +18,49 @@
   "build": {
     "appId": "com.tankarena.desktop",
     "productName": "Tank Arena",
-    "directories": { "output": "dist" },
-    "files": ["main.js", "preload.js", "index.html", "icon.svg", "package.json", "equipment-screen.js"],
-    "win": { "target": ["nsis"], "artifactName": "Tank-Arena-Setup-${version}.${ext}" },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true },
-    "publish": [{ "provider": "github", "owner": "aleksandrkosmynin-source", "repo": "tank-arena", "releaseType": "release" }],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "icon.svg",
+      "package.json",
+      "equipment-screen.js"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "Tank-Arena-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "aleksandrkosmynin-source",
+        "repo": "tank-arena",
+        "releaseType": "release"
+      }
+    ],
     "extraResources": [
-      { "from": "../Object2684.glb", "to": "Object2684.glb" },
-      { "from": "../scene (22).glb", "to": "scene (22).glb" }
+      {
+        "from": "../Object2684.glb",
+        "to": "Object2684.glb"
+      },
+      {
+        "from": "../scene (22).glb",
+        "to": "scene (22).glb"
+      }
     ]
   },
-  "dependencies": { "electron-updater": "^6.6.2" }
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  }
 }
