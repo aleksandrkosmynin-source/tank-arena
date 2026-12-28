@@ -42,25 +42,27 @@ if (!html.includes('id="referenceHangarUI"')) {
   html = html.replace('</style>', css + '\n</style>');
 
   const loader = String.raw`<script type="module">
-import * as THREE_HANGAR from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 (async()=>{
- const waitForDisplay=()=>new Promise(resolve=>{const timer=setInterval(()=>{if(window.__garageDisplay){clearInterval(timer);resolve();}},100);});
- await waitForDisplay();
- const player=window.__garageDisplay.player;
- new GLTFLoader().load('../Object2684.glb',g=>{
-   const model=g.scene;
-   model.updateMatrixWorld(true);
-   const bounds=new THREE_HANGAR.Box3().setFromObject(model);
-   const size=bounds.getSize(new THREE_HANGAR.Vector3());
-   const scale=3.5/(Math.max(size.x,size.y,size.z)||1);
-   model.scale.setScalar(scale);
-   model.position.set(-((bounds.min.x+bounds.max.x)/2)*scale,-bounds.min.y*scale,-((bounds.min.z+bounds.max.z)/2)*scale);
-   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-   player.children.forEach(o=>{o.visible=false;});
-   player.add(model);
-   window.__tankModelLoaded=true;
- },undefined,error=>console.error('Не удалось загрузить Object2684.glb',error));
+ try {
+  const {GLTFLoader}=await import('https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js?bundle');
+  const api=window.tankArenaAssets;
+  if(!api?.sceneUrl||!api?.tankUrl) throw new Error('Пути к 3D-моделям не переданы из Electron');
+  const load=url=>new Promise((resolve,reject)=>new GLTFLoader().load(url,g=>resolve(g.scene),undefined,reject));
+  const [room,tank]=await Promise.all([load(api.sceneUrl),load(api.tankUrl)]);
+  const T=window.THREE;
+  room.name='ImportedHangarScene';
+  room.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  const rb=new T.Box3().setFromObject(room),rs=rb.getSize(new T.Vector3()),rc=rb.getCenter(new T.Vector3());
+  const roomScale=70/Math.max(rs.x,rs.z,1);
+  room.scale.setScalar(roomScale);room.position.set(-rc.x*roomScale,-rb.min.y*roomScale,-rc.z*roomScale);
+  scene.add(room);hangar.visible=false;ground.visible=false;grid.visible=false;
+  const tb=new T.Box3().setFromObject(tank),ts=tb.getSize(new T.Vector3()),tc=tb.getCenter(new T.Vector3());
+  const tankScale=4.2/Math.max(ts.x,ts.y,ts.z,1);
+  tank.scale.setScalar(tankScale);tank.position.set(-tc.x*tankScale,-tb.min.y*tankScale,-tc.z*tankScale);
+  tank.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  player.children.forEach(o=>{o.visible=false;});player.add(tank);player.position.set(0,0,0);
+  window.__tankModelsLoaded=true;
+ } catch(e) { console.error('Ошибка загрузки 3D-моделей:',e);const m=document.getElementById('centerMsg');if(m){m.textContent='Ошибка загрузки 3D-моделей: '+e.message;m.style.opacity='1';} }
 })();
 </script>`;
 const binds = String.raw`<script>
@@ -80,11 +82,11 @@ const binds = String.raw`<script>
 
   const interaction = [
     '<script>(function(){',
-    'const canvas=document.getElementById("game");let drag=false,lastX=0;',
-    'canvas.addEventListener("pointerdown",e=>{if(document.body.classList.contains("in-battle"))return;drag=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId);canvas.style.cursor="grabbing";});',
-    'canvas.addEventListener("pointermove",e=>{if(!drag||!window.__garageDisplay)return;window.__garageDisplay.player.rotation.y+=(e.clientX-lastX)*.009;lastX=e.clientX;});',
+    'const canvas=document.getElementById("game");let drag=false,lastX=0,lastY=0,yaw=.35,pitch=.28,distance=15;const target=new THREE.Vector3(0,1.4,0);const camera=window.__garageDisplay.camera;',
+    'canvas.addEventListener("pointerdown",e=>{if(document.body.classList.contains("in-battle"))return;drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);canvas.style.cursor="grabbing";});',
+    'canvas.addEventListener("pointermove",e=>{if(!drag)return;yaw-=(e.clientX-lastX)*.008;pitch=Math.max(.08,Math.min(1.05,pitch+(e.clientY-lastY)*.005));lastX=e.clientX;lastY=e.clientY;camera.position.set(target.x+distance*Math.sin(yaw)*Math.cos(pitch),target.y+distance*Math.sin(pitch),target.z+distance*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(target);});',
     'const stop=()=>{drag=false;canvas.style.cursor="grab";};canvas.addEventListener("pointerup",stop);canvas.addEventListener("pointercancel",stop);',
-    'canvas.addEventListener("wheel",e=>{if(document.body.classList.contains("in-battle")||!window.__garageDisplay)return;e.preventDefault();const d=window.__garageDisplay,target=new THREE.Vector3(0,1,0),offset=d.camera.position.clone().sub(target);offset.multiplyScalar(e.deltaY>0?1.08:.92);const len=offset.length();if(len>7&&len<30){d.camera.position.copy(target.add(offset));d.camera.lookAt(0,1,0);}},{passive:false});',
+    'canvas.addEventListener("wheel",e=>{if(document.body.classList.contains("in-battle"))return;e.preventDefault();distance=Math.max(7,Math.min(28,distance*(e.deltaY>0?1.08:.92)));camera.position.set(target.x+distance*Math.sin(yaw)*Math.cos(pitch),target.y+distance*Math.sin(pitch),target.z+distance*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(target);},{passive:false});',
     '})();</script>'
   ].join('');
   html = html.replace('</body>', interaction + '\n' + loader + '\n' + binds + '\n</body>');
