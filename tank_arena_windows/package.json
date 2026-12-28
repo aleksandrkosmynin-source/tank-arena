@@ -1,7 +1,7 @@
 {
   "name": "tank-arena",
-  "version": "1.0.6",
-  "description": "Tank Arena desktop game with olive military hangar",
+  "version": "1.0.7",
+  "description": "Tank Arena desktop game with gray hangar",
   "main": "main.js",
   "author": "Tank Arena",
   "license": "UNLICENSED",
