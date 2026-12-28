@@ -1,7 +1,7 @@
 {
   "name": "tank-arena",
   "version": "1.0.3",
-  "description": "Tank Arena desktop game",
+  "description": "Tank Arena desktop game with imported 3D hangar",
   "main": "main.js",
   "author": "Tank Arena",
   "license": "UNLICENSED",
