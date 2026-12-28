@@ -40,10 +40,11 @@ jobs:
       - name: Create GitHub Release before uploading assets
         shell: pwsh
         run: |
-          $tag = "v${{ steps.version.outputs.value }}"
+          $version = (node -p "require('./package.json').version").Trim()
+          $tag = "v$version"
           gh release view $tag *> $null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --verify-tag --title "Tank Arena ${{ steps.version.outputs.value }}" --notes "Windows release of Tank Arena."
+            gh release create $tag --verify-tag --title "Tank Arena $version" --notes "Windows release of Tank Arena."
           }
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
