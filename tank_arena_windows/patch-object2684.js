@@ -8,7 +8,7 @@ if (!html.includes('id="referenceHangarUI"')) {
   html = html.replace('const player=makeTank(0x9a7951);', 'const player=makeTank(0x626b3b);');
   html = html.replace(
     'const player=makeTank(0x626b3b);player.position.set(0,0,0);player.rotation.y=-.28;',
-    'const player=makeTank(0x626b3b);player.position.set(0,0,0);player.rotation.y=-.28;window.__garageDisplay={player,camera,scene,hangar,ground,grid};'
+    'const player=makeTank(0x626b3b);player.position.set(0,0,0);player.rotation.y=-.28;window.__garageDisplay={player,camera,scene};'
   );
 
   const ui = [
@@ -201,6 +201,9 @@ if (!html.includes('id="camoTypeGuide"')) {
   const anchor = '<p>Выбери камуфляж — он сразу применится к выбранному танку.</p>';
   if (html.includes(anchor)) html = html.replace(anchor, anchor + guide);
 }
+
+// Publish hangar references only after their const declarations have executed.
+html = html.replace('showGarageScene();\\n\\nconst CLASS_STATS=', 'showGarageScene();window.__garageDisplay.hangar=hangar;window.__garageDisplay.ground=ground;window.__garageDisplay.grid=grid;\\n\\nconst CLASS_STATS=');
 
 fs.writeFileSync(file, html, 'utf8');
 console.log('Patched Tank Arena with the reference hangar UI; shop remains disabled.');
