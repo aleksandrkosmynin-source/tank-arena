@@ -91,13 +91,26 @@ if (!html.includes('id="referenceHangarUI"')) {
   if(display.hangar)display.hangar.visible=false;
   if(display.ground)display.ground.visible=false;
   if(display.grid)display.grid.visible=false;
-  const tb=new T.Box3().setFromObject(tank),ts=tb.getSize(new T.Vector3()),tc=tb.getCenter(new T.Vector3());
+  // Собираем все детали GLB в один узел, сохраняя исходные мировые координаты.
+  // Это объединяет корпус, гусеницы и колёса в одну модель без перестановки деталей.
+  tank.updateMatrixWorld(true);
+  const tankParts=[];
+  tank.traverse(o=>{if(o.isMesh)tankParts.push(o);});
+  if(!tankParts.length)throw new Error('В модели танка не найдены детали');
+  const assembledTank=new T.Group();
+  assembledTank.name='AssembledTankModel';
+  tankParts.forEach(part=>{
+   assembledTank.attach(part);
+   part.visible=true;
+   part.castShadow=true;
+   part.receiveShadow=true;
+  });
+  const tb=new T.Box3().setFromObject(assembledTank),ts=tb.getSize(new T.Vector3()),tc=tb.getCenter(new T.Vector3());
   const tankScale=4.2/Math.max(ts.x,ts.y,ts.z,1);
-  tank.scale.setScalar(tankScale);
-  tank.position.set(-tc.x*tankScale,-tb.min.y*tankScale,-tc.z*tankScale);
-  tank.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  assembledTank.scale.setScalar(tankScale);
+  assembledTank.position.set(-tc.x*tankScale,-tb.min.y*tankScale,-tc.z*tankScale);
   display.player.children.forEach(o=>{o.visible=false;});
-  display.player.add(tank);
+  display.player.add(assembledTank);
   display.player.position.set(0,0,0);
   display.player.rotation.y=-.28;
   const target=new T.Vector3(0,1.35,0);
