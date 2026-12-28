@@ -63,6 +63,29 @@ if (!html.includes('id="referenceHangarUI"')) {
   const roomScale=70/Math.max(rs.x,rs.z,1);
   room.scale.setScalar(roomScale);
   room.position.set(-rc.x*roomScale,-rb.min.y*roomScale,-rc.z*roomScale);
+  // Оливково-зелёная палитра ангара: перекрашиваем только окружение, не модель танка.
+  room.traverse(o=>{
+   if(!o.isMesh)return;
+   const mats=Array.isArray(o.material)?o.material:[o.material];
+   const tag=((o.name||'')+' '+mats.map(m=>m?.name||'').join(' ')).toLowerCase();
+   o.material=mats.map(m=>{
+    if(!m)return m;
+    const mat=m.clone();
+    if(/floor|ground|concrete|platform/.test(tag)){
+     mat.color?.set('#454b40');
+     if('roughness' in mat)mat.roughness=.92;
+    }else if(/ceiling|beam|metal|steel|door|frame/.test(tag)){
+     mat.color?.set('#626b5b');
+     if('roughness' in mat)mat.roughness=.78;
+    }else if(!/light|lamp|emiss|screen|monitor/.test(tag)){
+     mat.color?.set('#718052');
+     if('roughness' in mat)mat.roughness=.86;
+    }
+    mat.needsUpdate=true;
+    return mat;
+   });
+   if(!Array.isArray(o.material))o.material=o.material[0];
+  });
   display.scene.add(room);
   if(display.hangar)display.hangar.visible=false;
   if(display.ground)display.ground.visible=false;
