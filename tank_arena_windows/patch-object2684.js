@@ -203,7 +203,7 @@ if (!html.includes('id="camoTypeGuide"')) {
 }
 
 // Publish hangar references only after their const declarations have executed.
-html = html.replace('showGarageScene();\\n\\nconst CLASS_STATS=', 'showGarageScene();window.__garageDisplay.hangar=hangar;window.__garageDisplay.ground=ground;window.__garageDisplay.grid=grid;\\n\\nconst CLASS_STATS=');
+html = html.replace('showGarageScene();', 'showGarageScene();window.__garageDisplay.hangar=hangar;window.__garageDisplay.ground=ground;window.__garageDisplay.grid=grid;');
 
 fs.writeFileSync(file, html, 'utf8');
 console.log('Patched Tank Arena with the reference hangar UI; shop remains disabled.');
