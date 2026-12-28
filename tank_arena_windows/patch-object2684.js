@@ -127,7 +127,8 @@ if (!html.includes('id="hetzerReferenceScreens"')) {
 })();</script>`;
  html=html.replace('</body>',js+'\\n</body>');
 }
-\nif (!html.includes('id="tankArenaUpdatePanel"')) {
+
+if (!html.includes('id="tankArenaUpdatePanel"')) {
   const updaterUi = String.raw`
 <div id="tankArenaUpdatePanel" style="position:fixed;z-index:10020;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:min(560px,calc(100vw - 36px));padding:10px 12px;border:1px solid #477487;border-radius:12px;background:#101c27ed;color:#eaf5fb;font:13px Arial;box-shadow:0 8px 30px #0009">
  <button id="tankArenaUpdateCheck" type="button" style="border:0;border-radius:8px;padding:10px 13px;background:#3a9dc2;color:#07141b;font-weight:bold;cursor:pointer">↻ Проверить обновления</button>
