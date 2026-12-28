@@ -1,9 +1,6 @@
 const { contextBridge, ipcRenderer } = require('electron');
-const path = require('path');
-const { pathToFileURL } = require('url');
 contextBridge.exposeInMainWorld('tankArenaAssets', {
-  sceneUrl: pathToFileURL(path.join(process.resourcesPath, 'scene (22).glb')).href,
-  tankUrl: pathToFileURL(path.join(process.resourcesPath, 'Object2684.glb')).href
+  loadModel: (name) => ipcRenderer.invoke('tank-arena:load-model', name)
 });
 contextBridge.exposeInMainWorld('tankArenaUpdates', {
   check: () => ipcRenderer.invoke('tank-arena:check-updates'),
