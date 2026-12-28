@@ -53,6 +53,44 @@ if (!html.includes('id="referenceHangarUI"')) {
   html = html.replace('</body>', interaction + '\n</body>');
 }
 
+
+/* Немецкое дерево техники: только уровни IV–X, по референсному скриншоту. */
+if (!html.includes('id="germanyTreeReference"')) {
+  const germanyTree = String.raw\`
+<div id="treeOverlay"><div id="germanyTreeReference">
+  <header class="gtr-head"><button id="closeTree" class="gtr-back" type="button">←</button><b>Дерево танков / Германия</b><div class="gtr-currency"><span>23ч 40м</span><span>60</span><span>2 230 130</span><span>36 147</span></div></header>
+  <aside class="gtr-countries"><div>🇷🇺<small>СССР</small></div><div>🇺🇸<small>США</small></div><div class="active">🇩🇪<small>Германия</small></div><div>🇬🇧<small>Британия</small></div><div>🇯🇵<small>Япония</small></div><div>🇨🇳<small>Китай</small></div><div>🇫🇷<small>Франция</small></div><div>🇪🇺<small>Сборная Европа</small></div><div>🌐<small>Сборная нация</small></div></aside>
+  <main class="gtr-scroll"><div class="gtr-columns">
+    <section><h3>IV</h3><article>Hetzer <b>80.7k</b><small>IV</small></article><article>Pz. IV D <b>80.7k</b><small>IV</small></article></section>
+    <section><h3>V</h3><article>StuG III G <b>380k</b><small>V · 13.1k ★</small></article><article>Pz. IV G <b>380k</b><small>V · 2 516 ★</small></article><article>Leopard <b>380k</b><small>V · 6 047 ★</small></article></section>
+    <section><h3>VI</h3><article>Nashorn <b>859k</b><small>VI · 32 ★</small></article><article>Jg.Pz. IV <b>864k</b><small>VI · 1 907 ★</small></article><article>VK 30.01 P <b>874k</b><small>VI</small></article><article>VK 36.01 H <b>888k</b><small>VI · 102 ★</small></article><article>VK 30.01 D <b>30k</b><small>VI</small></article><article>VK 28.01 <b>30k</b><small>VI</small></article></section>
+    <section><h3>VII</h3><article>St. Emil <b>1.23M</b><small>VII</small></article><article>JPanther <b>45.9k</b><small>VII · -25%</small></article><article>Tiger (P) <b>18.5k</b><small>VII</small></article><article>Tiger I <b>1.32M</b><small>VII · 28.2k ★</small></article><article>Panther <b>37.8k</b><small>VII · -25%</small></article><article>VK 30.02 D <b>41.4k</b><small>VII</small></article><article>SP I C <b>38.1k</b><small>VII</small></article></section>
+    <section><h3>VIII</h3><article>Rhm.-B. WT <b>2.16M</b><small>VIII · -10%</small></article><article>JPanther II <b>58.1k</b><small>VIII · -25%</small></article><article>Ferdinand <b>112k</b><small>VIII · -25%</small></article><article>VK 45.02 A <b>67.5k</b><small>VIII</small></article><article>VK 100.01… <b>2.2M</b><small>VIII · 80.4k ★</small></article><article>Tiger II <b>2.2M</b><small>VIII · 28.2k ★</small></article><article>Panther II <b>66.3k</b><small>VIII</small></article><article>Indien-Pz. <b>60.8k</b><small>VIII</small></article><article>Ru 251 <b>69.5k</b><small>VIII</small></article></section>
+    <section><h3>IX</h3><article>WT auf Pz. IV <b>16.2k</b><small>IX</small></article><article>Jagd(tiger) <b>160k</b><small>IX</small></article><article>VK 45.02 B <b>168k</b><small>IX</small></article><article>Mäuschen <b>160k</b><small>IX</small></article><article>E 75 <b>3.3M</b><small>IX</small></article><article>E 50 <b>161k</b><small>IX</small></article><article>Leopard PTA <b>172k</b><small>IX</small></article></section>
+    <section><h3>X</h3><article>Grille 15 <b>192k</b><small>X · -25%</small></article><article>Jg.Pz. E 100 <b>203k</b><small>X</small></article><article>VK 72.01 K <b>183k</b><small>X</small></article><article>Maus <b>184k</b><small>X</small></article><article>E 100 <b>220k</b><small>X</small></article><article>E 50 M <b>190k</b><small>X · -25%</small></article><article>Leopard 1 <b>202k</b><small>X</small></article></section>
+  </div></main>
+  <footer class="gtr-levels">IV <span>V</span><span>VI</span><span>VII</span><span>VIII</span><span>IX</span><span>X</span></footer>
+</div></div>
+<style>
+#germanyTreeReference{position:fixed;inset:0;background:linear-gradient(115deg,#18232beF,#303337f2);color:#f4f4f4;font:14px Arial,sans-serif;z-index:9}
+.gtr-head{height:88px;border-bottom:2px solid #d7d7d7;display:flex;align-items:flex-start;padding:12px 28px;gap:18px}
+.gtr-head>b{font-size:16px;padding-top:3px}.gtr-back{background:transparent;color:#fff;padding:0 12px;font-size:28px}.gtr-currency{margin-left:auto;display:flex;gap:24px;font-weight:bold}
+.gtr-countries{position:absolute;left:0;top:88px;bottom:0;width:82px;background:#152733d9;display:flex;flex-direction:column;justify-content:space-around;text-align:center;padding:8px 3px}
+.gtr-countries div{font-size:22px;padding:4px 0}.gtr-countries small{display:block;font-size:11px;font-weight:bold}.gtr-countries .active{background:#465b51;border-left:4px solid #a6c85b}
+.gtr-scroll{position:absolute;left:82px;right:0;top:89px;bottom:42px;overflow:auto;padding:14px 18px}
+.gtr-columns{display:grid;grid-template-columns:repeat(7,minmax(170px,1fr));gap:22px;min-width:1250px;align-items:start}
+.gtr-columns section{display:flex;flex-direction:column;gap:14px;position:relative}
+.gtr-columns h3{margin:0 0 2px;padding:0 8px 8px;border-bottom:1px solid #9c9c9c;color:#eee}
+.gtr-columns article{position:relative;min-height:72px;border:1px solid #b9b9b9;border-radius:4px;background:linear-gradient(135deg,#596068d9,#30343bdc);padding:36px 8px 7px;font-size:13px;font-weight:bold;box-shadow:0 2px 6px #0005}
+.gtr-columns article:before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:74px;height:29px;background:linear-gradient(145deg,#c5c8c8,#72787b);clip-path:polygon(5% 60%,20% 28%,70% 22%,96% 55%,88% 82%,12% 82%)}
+.gtr-columns article b{float:right;font-size:12px}.gtr-columns article small{display:block;color:#e0e0e0;font-size:10px;margin-top:3px}
+.gtr-levels{position:absolute;left:82px;right:0;bottom:0;height:42px;background:#111a20d9;display:flex;justify-content:space-around;align-items:center;font-weight:bold}
+@media(max-width:700px){.gtr-head{padding:10px}.gtr-currency{gap:7px;font-size:10px}.gtr-countries{width:58px}.gtr-scroll{left:58px}.gtr-levels{left:58px}}
+</style>
+\`;
+  html = html.replace(/<div id="treeOverlay">[\\s\\S]*?<div id="scopeHUD">/, germanyTree + '\\n<div id="scopeHUD">');
+}
+
 if (!html.includes('id="tankArenaUpdatePanel"')) {
   const updaterUi = String.raw`
 <div id="tankArenaUpdatePanel" style="position:fixed;z-index:10020;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:min(560px,calc(100vw - 36px));padding:10px 12px;border:1px solid #477487;border-radius:12px;background:#101c27ed;color:#eaf5fb;font:13px Arial;box-shadow:0 8px 30px #0009">
