@@ -92,7 +92,42 @@ if (!html.includes('id="germanyTreeReference"')) {
   html = html.replace(/<div id="treeOverlay">[\s\S]*?<div id="scopeHUD">/, germanyTree + '\n<div id="scopeHUD">');
 }
 
-if (!html.includes('id="tankArenaUpdatePanel"')) {
+
+/* Hetzer reference flow: static garage screens, no combat controls. */
+if (!html.includes('id="hetzerReferenceScreens"')) {
+ const markup = String.raw`<div id="hetzerReferenceScreens">
+ <section id="hzUpgrade" class="hzView"><header><button data-back="tree">←</button><b>Hetzer <small>IV · Германия</small></b><button class="hzInspect">ОСМОТР</button></header>
+ <main><div><h2>Модули</h2><div class="hzModules">
+ <button class="selected">Орудие</button><button>Башня</button><button>Ходовая</button><button>Двигатель</button><button>Радиостанция</button></div><p id="hzSelected">Выбран модуль: Орудие</p></div>
+ <aside><b>Характеристики</b><p id="hzStatText">Выбери модуль — здесь отображаются изменения характеристик.</p><strong>Купи танк, чтобы установить модуль</strong></aside></main>
+ <footer><span>Hetzer · IV</span><button class="hzInspect">ОСМОТР ТАНКА</button></footer></section>
+ <section id="hzPreview" class="hzView" hidden><header><button data-back="upgrade">←</button><b>Hetzer <small>IV · Германия</small></b></header>
+ <aside class="hzPreviewStats"><b>Характеристики</b><p>Панель характеристик остаётся справа при осмотре.</p></aside><footer><span>Hetzer · IV</span><button id="hzReturn">В АНГАР</button></footer></section></div>`;
+ html=html.replace('</body>',markup+'\\n</body>');
+ const css=String.raw`
+#hetzerReferenceScreens{display:none;position:fixed;inset:0;z-index:30;color:#fff;font:14px Arial;text-shadow:0 1px 3px #000}#hetzerReferenceScreens.open{display:block}
+#hetzerReferenceScreens .hzView{position:absolute;inset:0;background:linear-gradient(90deg,#111b22e8,#111b2277 55%,#111b22e8)}#hetzerReferenceScreens [hidden]{display:none!important}
+.hzView header{height:74px;display:flex;align-items:center;gap:16px;padding:10px 24px;background:#111b25c9;border-bottom:1px solid #d2b45e}.hzView header b{font-size:21px}.hzView header small{display:block;font-size:12px;color:#ddd}.hzView button{cursor:pointer;border:1px solid #aeb8a9;border-radius:3px;padding:10px 17px;font-weight:bold;background:#a5dc43;color:#18220d}.hzView header button:first-child{background:#34434b;color:white;font-size:22px}
+.hzView header button:last-child{margin-left:auto}.hzView main{position:absolute;left:8%;right:5%;top:105px;bottom:100px;display:grid;grid-template-columns:1fr 280px;gap:24px;align-items:center}.hzModules{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:12px;max-width:560px}.hzModules button{min-height:70px;text-align:left;background:#263a43;color:#fff}.hzModules button.selected{border:2px solid #8ed34a}.hzView aside{background:#111c25e8;border:1px solid #bca45b;padding:18px;min-height:210px}.hzView aside p{color:#d9e0e2;line-height:1.5}.hzView aside strong{display:block;color:#9be65a;margin-top:22px}
+.hzView footer{position:absolute;left:82px;right:0;bottom:0;height:88px;background:#101923f5;border-top:1px solid #c4a44b;display:flex;align-items:center;justify-content:space-between;padding:12px 26px;font-weight:bold}
+#hzPreview{background:linear-gradient(90deg,#10192344,#10192322 58%,#101923d9)}#hzPreview .hzPreviewStats{position:absolute;right:28px;top:110px;width:255px;min-height:240px}
+@media(max-width:700px){.hzView main{left:10px;right:10px;top:90px;bottom:85px;grid-template-columns:1fr;gap:8px}.hzModules{grid-template-columns:repeat(2,minmax(100px,1fr))}.hzModules button{min-height:50px}.hzView aside{min-height:100px;padding:10px}.hzView footer{left:58px;height:76px;padding:8px}}
+`;
+ html=html.replace('</style>',css+'\\n</style>');
+ const js=String.raw`<script>(function(){
+ const root=document.getElementById('hetzerReferenceScreens'),up=document.getElementById('hzUpgrade'),pv=document.getElementById('hzPreview');if(!root)return;
+ function show(which){root.classList.add('open');up.hidden=which!=='upgrade';pv.hidden=which!=='preview';}
+ function close(){root.classList.remove('open');}
+ document.querySelectorAll('#germanyTreeReference article').forEach(el=>{if(el.textContent.includes('Hetzer')){el.style.cursor='pointer';el.addEventListener('click',()=>show('upgrade'));}});
+ document.querySelectorAll('.hzModules button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.hzModules button').forEach(x=>x.classList.toggle('selected',x===btn));document.getElementById('hzSelected').textContent='Выбран модуль: '+btn.textContent;document.getElementById('hzStatText').textContent='Точные значения характеристик пока не внесены, чтобы не придумывать их.';}));
+ document.querySelectorAll('.hzInspect').forEach(btn=>btn.addEventListener('click',()=>show('preview')));
+ document.querySelector('[data-back="tree"]').addEventListener('click',()=>{close();document.getElementById('treeOverlay').style.display='block';});
+ document.querySelector('[data-back="upgrade"]').addEventListener('click',()=>show('upgrade'));
+ document.getElementById('hzReturn').addEventListener('click',close);
+})();</script>`;
+ html=html.replace('</body>',js+'\\n</body>');
+}
+\nif (!html.includes('id="tankArenaUpdatePanel"')) {
   const updaterUi = String.raw`
 <div id="tankArenaUpdatePanel" style="position:fixed;z-index:10020;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:min(560px,calc(100vw - 36px));padding:10px 12px;border:1px solid #477487;border-radius:12px;background:#101c27ed;color:#eaf5fb;font:13px Arial;box-shadow:0 8px 30px #0009">
  <button id="tankArenaUpdateCheck" type="button" style="border:0;border-radius:8px;padding:10px 13px;background:#3a9dc2;color:#07141b;font-weight:bold;cursor:pointer">↻ Проверить обновления</button>
