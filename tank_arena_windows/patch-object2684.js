@@ -41,6 +41,43 @@ if (!html.includes('id="referenceHangarUI"')) {
   ].join('\n');
   html = html.replace('</style>', css + '\n</style>');
 
+  const loader = String.raw\`<script type="module">
+import * as THREE_HANGAR from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+(async()=>{
+ const waitForDisplay=()=>new Promise(resolve=>{const timer=setInterval(()=>{if(window.__garageDisplay){clearInterval(timer);resolve();}},100);});
+ await waitForDisplay();
+ const player=window.__garageDisplay.player;
+ new GLTFLoader().load('../Object2684.glb',g=>{
+   const model=g.scene;
+   model.updateMatrixWorld(true);
+   const bounds=new THREE_HANGAR.Box3().setFromObject(model);
+   const size=bounds.getSize(new THREE_HANGAR.Vector3());
+   const scale=3.5/(Math.max(size.x,size.y,size.z)||1);
+   model.scale.setScalar(scale);
+   model.position.set(-((bounds.min.x+bounds.max.x)/2)*scale,-bounds.min.y*scale,-((bounds.min.z+bounds.max.z)/2)*scale);
+   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+   player.children.forEach(o=>{o.visible=false;});
+   player.add(model);
+   window.__tankModelLoaded=true;
+ },undefined,error=>console.error('Не удалось загрузить Object2684.glb',error));
+})();
+</script>\`;
+const binds = String.raw\`<script>
+(function(){
+ const click=id=>document.getElementById(id)?.click();
+ document.getElementById('refBattle')?.addEventListener('click',()=>click('start'));
+ document.getElementById('openTreeFromNav')?.addEventListener('click',()=>click('openTree'));
+ document.getElementById('refUpgrades')?.addEventListener('click',()=>click('openUpgrades'));
+ document.getElementById('refCamo')?.addEventListener('click',()=>click('openCamo'));
+ document.getElementById('refWarehouse')?.addEventListener('click',()=>click('openWarehouse'));
+ document.getElementById('refEquipment')?.addEventListener('click',()=>{const b=[...document.querySelectorAll('#garageTools button')].find(x=>/Снаряжение/.test(x.textContent));b?.click();});
+ document.getElementById('refMode')?.addEventListener('click',()=>{const s=document.getElementById('gameModeSelect');if(s){s.value=s.value==='classic'?'bigboss':'classic';s.dispatchEvent(new Event('change',{bubbles:true}));}});
+ document.querySelectorAll('.refTankCard').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('.refTankCard').forEach(x=>x.classList.toggle('active',x===b))));
+ document.querySelectorAll('[data-ref-nav],[data-ref-tool]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.refNav||b.dataset.refTool;const m=document.getElementById('centerMsg');if(m){m.textContent=n+' — раздел интерфейса';m.style.opacity='1';setTimeout(()=>m.style.opacity='0',1500);}}));
+})();
+</script>\`;
+
   const interaction = [
     '<script>(function(){',
     'const canvas=document.getElementById("game");let drag=false,lastX=0;',
