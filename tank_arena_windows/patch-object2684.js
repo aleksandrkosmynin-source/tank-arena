@@ -16,7 +16,7 @@ if (!html.includes('id="referenceHangarUI"')) {
     '<div class="refProfile"><div class="refAvatar">A<span>5</span></div><div><b>aleksandr_kosm</b> <strong>[1-A-1]</strong></div></div>',
     '<div class="refWallet"><span>0</span><span>60</span><span>1 670 130</span><span>16 547</span></div>',
     '<div class="refTopCenter"><div class="refMode">Соло-игра<br><small>Создать взвод</small></div><div class="refDrop">⌄</div><button class="refBattle" disabled>В БОЙ!</button><div class="refMode">Обычный бой<br><small>Сменить режим</small></div></div>',
-    '<nav class="refLeft"><div>Новости</div><div>Танки</div><div>Задачи</div><div>Хранилище</div><div>Чат</div><div>Кланы</div><div>Турниры</div><div>Сообщества</div><div>Настройки</div></nav>',
+    '<nav class="refLeft"><div>Новости</div><div id="openTreeFromNav" role="button" tabindex="0">Танки</div><div>Задачи</div><div>Хранилище</div><div>Чат</div><div>Кланы</div><div>Турниры</div><div>Сообщества</div><div>Настройки</div></nav>',
     '<div class="refEvents"><div>Розыгрыш<br>«Мегаразморозка»<small>3д 24ч</small></div><div>Тайник рыцаря<small>27д 23ч</small></div></div>',
     '<div class="refTools"><span>Экипаж</span><span>Улучшения</span><span>Камуфляж</span><span>Снаряжение</span><span>Амуниция</span><span>Боекомплект</span><span>Оборудование</span></div>',
     '<div class="refTankStrip"><div>AC IV Sentinel</div><div>Bassotto</div><div>Type T-34</div><div>МБ-43 Ньютон</div><div>M5A1 Stuart</div><div>БТ-2</div><div>Cruiser III</div><div>10TP</div><div>Cruiser II</div><div>Восст...</div></div>',
@@ -51,6 +51,7 @@ if (!html.includes('id="referenceHangarUI"')) {
     '})();</script>'
   ].join('');
   html = html.replace('</body>', interaction + '\n</body>');
+  html = html.replace('</body>', '<script>document.getElementById("openTreeFromNav")?.addEventListener("click",()=>document.getElementById("openTree")?.click());</script>\\n</body>');
 }
 
 
