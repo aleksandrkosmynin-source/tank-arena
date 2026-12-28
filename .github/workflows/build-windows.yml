@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -35,14 +37,26 @@ jobs:
       - name: Apply game patches
         run: node patch-object2684.js
 
-      - name: Build installer and publish GitHub Release
+      - name: Create GitHub Release before uploading assets
+        shell: pwsh
+        run: |
+          $tag = "v${{ steps.version.outputs.value }}"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --verify-tag --title "Tank Arena ${{ steps.version.outputs.value }}" --notes "Windows release of Tank Arena."
+          }
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build installer and upload updater metadata
         run: npx electron-builder --win nsis --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload installer as workflow artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Tank-Arena-Windows-Installer
           path: tank_arena_windows/dist/Tank-Arena-Setup-*.exe
-          if-no-files-found: error
+          if-no-files-found: warn
