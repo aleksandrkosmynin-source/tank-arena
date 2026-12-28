@@ -71,6 +71,7 @@ if (!html.includes('id="germanyTreeReference"')) {
     <section><h3>X</h3><article>Grille 15 <b>192k</b><small>X · -25%</small></article><article>Jg.Pz. E 100 <b>203k</b><small>X</small></article><article>VK 72.01 K <b>183k</b><small>X</small></article><article>Maus <b>184k</b><small>X</small></article><article>E 100 <b>220k</b><small>X</small></article><article>E 50 M <b>190k</b><small>X · -25%</small></article><article>Leopard 1 <b>202k</b><small>X</small></article></section>
   </div></main>
   <footer class="gtr-levels">IV <span>V</span><span>VI</span><span>VII</span><span>VIII</span><span>IX</span><span>X</span></footer>
+  <div id="legacyTreeControls" hidden><span id="selectedTank">Hetzer · IV</span><button id="researchModule" type="button"></button><button id="researchTank" type="button"></button><button id="buyTank" type="button"></button><button id="treeBattle" type="button"></button></div>
 </div></div>
 <style>
 #germanyTreeReference{position:fixed;inset:0;background:linear-gradient(115deg,#18232beF,#303337f2);color:#f4f4f4;font:14px Arial,sans-serif;z-index:9}
