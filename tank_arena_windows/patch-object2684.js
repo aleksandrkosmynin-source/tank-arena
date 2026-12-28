@@ -41,7 +41,7 @@ if (!html.includes('id="referenceHangarUI"')) {
   ].join('\n');
   html = html.replace('</style>', css + '\n</style>');
 
-  const loader = String.raw\`<script type="module">
+  const loader = String.raw`<script type="module">
 import * as THREE_HANGAR from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 (async()=>{
@@ -62,8 +62,8 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
    window.__tankModelLoaded=true;
  },undefined,error=>console.error('Не удалось загрузить Object2684.glb',error));
 })();
-</script>\`;
-const binds = String.raw\`<script>
+</script>`;
+const binds = String.raw`<script>
 (function(){
  const click=id=>document.getElementById(id)?.click();
  document.getElementById('refBattle')?.addEventListener('click',()=>click('start'));
@@ -76,7 +76,7 @@ const binds = String.raw\`<script>
  document.querySelectorAll('.refTankCard').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('.refTankCard').forEach(x=>x.classList.toggle('active',x===b))));
  document.querySelectorAll('[data-ref-nav],[data-ref-tool]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.refNav||b.dataset.refTool;const m=document.getElementById('centerMsg');if(m){m.textContent=n+' — раздел интерфейса';m.style.opacity='1';setTimeout(()=>m.style.opacity='0',1500);}}));
 })();
-</script>\`;
+</script>`;
 
   const interaction = [
     '<script>(function(){',
