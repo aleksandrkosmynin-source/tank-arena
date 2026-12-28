@@ -44,7 +44,7 @@ jobs:
           $tag = "v$version"
           gh release view $tag *> $null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --verify-tag --title "Tank Arena $version" --notes "Windows release of Tank Arena."
+            gh release create $tag --target $env:GITHUB_SHA --title "Tank Arena $version" --notes "Windows release of Tank Arena."
           }
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
