@@ -1,5 +1,6 @@
 const { app, BrowserWindow, Menu, ipcMain } = require('electron');
 const path = require('path');
+const fs = require('fs');
 const { autoUpdater } = require('electron-updater');
 
 let mainWindow;
@@ -56,6 +57,14 @@ function createWindow() {
   Menu.setApplicationMenu(null);
   mainWindow.loadFile(path.join(__dirname, 'index.html'));
   mainWindow.webContents.on('did-finish-load', () => {
+    try {
+      const equipmentUi = fs.readFileSync(path.join(__dirname, 'equipment-screen.js'), 'utf8');
+      mainWindow.webContents.executeJavaScript(equipmentUi).catch(error => {
+        console.error('Не удалось открыть экран снаряжения:', error);
+      });
+    } catch (error) {
+      console.error('Не удалось загрузить экран снаряжения:', error);
+    }
     if (pendingUpdateLink) {
       checkForUpdates();
       pendingUpdateLink = false;
