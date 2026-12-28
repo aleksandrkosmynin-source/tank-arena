@@ -31,7 +31,7 @@ if (!html.includes('id="referenceHangarUI"')) {
     '.refProfile{position:absolute;left:8px;top:7px;display:flex;align-items:center;gap:12px;font-size:15px}.refProfile strong{color:#ffb72f}',
     '.refAvatar{width:62px;height:62px;border:3px solid #d6ad46;border-radius:50%;background:radial-gradient(circle at 50% 35%,#e0c58c,#60412c 62%,#211b19);display:grid;place-items:center;font-size:23px;font-weight:bold;position:relative}.refAvatar span{position:absolute;right:-5px;top:-5px;background:#df3434;padding:1px 5px;border-radius:3px;font-size:13px}',
     '.refWallet{position:absolute;right:85px;top:7px;display:flex;gap:18px;font-size:14px;font-weight:bold}.refWallet span{white-space:nowrap}.refWallet span:before{content:"◆";color:#e6c45d;margin-right:6px}',
-    '.refTopCenter{position:absolute;top:60px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}.refMode{font-size:14px;font-weight:bold;line-height:1.25}.refMode small{font-size:11px}.refDrop{background:#e5a84c;color:#17202a;padding:8px 12px;border-radius:4px;font-size:21px}.refBattle{background:#a6e53c;color:#243015;font-size:22px;font-weight:900;padding:10px 32px;border-radius:4px;box-shadow:0 3px 0 #537b1d;pointer-events:none}',
+    '.refTopCenter{position:absolute;top:60px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}.refMode{font-size:14px;font-weight:bold;line-height:1.25}.refMode small{font-size:11px}.refDrop{background:#e5a84c;color:#17202a;padding:8px 12px;border-radius:4px;font-size:21px}.refBattle{background:#a6e53c;color:#243015;font-size:22px;font-weight:900;padding:10px 32px;border-radius:4px;box-shadow:0 3px 0 #537b1d;pointer-events:auto}',
     '.refLeft{position:absolute;left:0;top:82px;bottom:102px;width:82px;background:linear-gradient(90deg,#172b3bdc,#172b3b99);display:flex;flex-direction:column;justify-content:space-around;text-align:center;padding:8px 3px;font-size:11px;font-weight:bold;pointer-events:auto}.refLeft button{display:block;width:100%;padding:8px 1px;border:0;border-bottom:1px solid #ffffff13;background:transparent;color:#fff;font-size:11px;cursor:pointer}.refLeft button small{display:block;margin-top:3px;font-size:10px}',
     '.refEvents{position:absolute;right:8px;top:112px;width:190px;display:grid;gap:14px}.refEvents div{padding:10px;background:linear-gradient(110deg,#243748dd,#5b4b42dd);border:1px solid #c6b16b;border-radius:4px;font-size:12px;font-weight:bold}.refEvents small{display:block;margin-top:8px;font-size:11px}',
     '.refTools{position:absolute;left:25%;right:20%;bottom:108px;display:flex;justify-content:center;gap:12px;white-space:nowrap;font-size:12px;font-weight:bold;pointer-events:auto}.refTools button{background:#111b25a8;color:#fff;border:0;padding:4px 5px;font-size:12px;cursor:pointer;pointer-events:auto}.refTools small{display:block;font-size:12px;margin-top:3px}',
@@ -47,23 +47,46 @@ if (!html.includes('id="referenceHangarUI"')) {
  try {
   const {GLTFLoader}=await import('https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js?bundle');
   const api=window.tankArenaAssets;const display=window.__garageDisplay;
-  if(!api?.sceneUrl||!api?.tankUrl) throw new Error('Пути к 3D-моделям не переданы из Electron');
-  const load=url=>new Promise((resolve,reject)=>new GLTFLoader().load(url,g=>resolve(g.scene),undefined,reject));
-  const [room,tank]=await Promise.all([load(api.sceneUrl),load(api.tankUrl)]);
+  if(!api?.loadModel||!display?.scene||!display?.player) throw new Error('Не удалось подключить загрузчик 3D-моделей');
+  const gltfLoader=new GLTFLoader();
+  const load=async name=>{
+   const bytes=await api.loadModel(name);
+   if(!bytes||!bytes.byteLength) throw new Error('Файл модели пуст: '+name);
+   const buffer=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
+   return await new Promise((resolve,reject)=>gltfLoader.parse(buffer,'',g=>resolve(g.scene),reject));
+  };
+  const [room,tank]=await Promise.all([load('scene'),load('tank')]);
   const T=window.THREE;
   room.name='ImportedHangarScene';
   room.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
   const rb=new T.Box3().setFromObject(room),rs=rb.getSize(new T.Vector3()),rc=rb.getCenter(new T.Vector3());
   const roomScale=70/Math.max(rs.x,rs.z,1);
-  room.scale.setScalar(roomScale);room.position.set(-rc.x*roomScale,-rb.min.y*roomScale,-rc.z*roomScale);
-  display.scene.add(room);display.hangar.visible=false;display.ground.visible=false;display.grid.visible=false;
+  room.scale.setScalar(roomScale);
+  room.position.set(-rc.x*roomScale,-rb.min.y*roomScale,-rc.z*roomScale);
+  display.scene.add(room);
+  if(display.hangar)display.hangar.visible=false;
+  if(display.ground)display.ground.visible=false;
+  if(display.grid)display.grid.visible=false;
   const tb=new T.Box3().setFromObject(tank),ts=tb.getSize(new T.Vector3()),tc=tb.getCenter(new T.Vector3());
   const tankScale=4.2/Math.max(ts.x,ts.y,ts.z,1);
-  tank.scale.setScalar(tankScale);tank.position.set(-tc.x*tankScale,-tb.min.y*tankScale,-tc.z*tankScale);
+  tank.scale.setScalar(tankScale);
+  tank.position.set(-tc.x*tankScale,-tb.min.y*tankScale,-tc.z*tankScale);
   tank.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-  display.player.children.forEach(o=>{o.visible=false;});display.player.add(tank);display.player.position.set(0,0,0);
+  display.player.children.forEach(o=>{o.visible=false;});
+  display.player.add(tank);
+  display.player.position.set(0,0,0);
+  display.player.rotation.y=-.28;
+  const target=new T.Vector3(0,1.35,0);
+  display.camera.position.set(0,7.5,17);
+  display.camera.lookAt(target);
   window.__tankModelsLoaded=true;
- } catch(e) { console.error('Ошибка загрузки 3D-моделей:',e);const m=document.getElementById('centerMsg');if(m){m.textContent='Ошибка загрузки 3D-моделей: '+e.message;m.style.opacity='1';} }
+  const status=document.getElementById('centerMsg');
+  if(status){status.textContent='Ангар загружен';status.style.opacity='1';setTimeout(()=>{status.style.opacity='0';},1800);}
+ } catch(e) {
+  console.error('Ошибка загрузки 3D-моделей:',e);
+  const m=document.getElementById('centerMsg');
+  if(m){m.textContent='Не удалось загрузить ангар: '+e.message;m.style.opacity='1';}
+ }
 })();
 </script>`;
 const binds = String.raw`<script>
@@ -83,7 +106,7 @@ const binds = String.raw`<script>
 
   const interaction = [
     '<script>(function(){',
-    'const canvas=document.getElementById("game");let drag=false,lastX=0,lastY=0,yaw=.35,pitch=.28,distance=15;const target=new THREE.Vector3(0,1.4,0);const camera=window.__garageDisplay.camera;',
+    'const canvas=document.getElementById("game");let drag=false,lastX=0,lastY=0,yaw=0,pitch=.32,distance=18;const target=new THREE.Vector3(0,1.35,0);const camera=window.__garageDisplay.camera;',
     'canvas.addEventListener("pointerdown",e=>{if(document.body.classList.contains("in-battle"))return;drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);canvas.style.cursor="grabbing";});',
     'canvas.addEventListener("pointermove",e=>{if(!drag)return;yaw-=(e.clientX-lastX)*.008;pitch=Math.max(.08,Math.min(1.05,pitch+(e.clientY-lastY)*.005));lastX=e.clientX;lastY=e.clientY;camera.position.set(target.x+distance*Math.sin(yaw)*Math.cos(pitch),target.y+distance*Math.sin(pitch),target.z+distance*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(target);});',
     'const stop=()=>{drag=false;canvas.style.cursor="grab";};canvas.addEventListener("pointerup",stop);canvas.addEventListener("pointercancel",stop);',
