@@ -8,7 +8,7 @@ if (!html.includes('id="referenceHangarUI"')) {
   html = html.replace('const player=makeTank(0x9a7951);', 'const player=makeTank(0x626b3b);');
   html = html.replace(
     'const player=makeTank(0x626b3b);player.position.set(0,0,0);player.rotation.y=-.28;',
-    'const player=makeTank(0x626b3b);player.position.set(0,0,0);player.rotation.y=-.28;window.__garageDisplay={player,camera};'
+    'const player=makeTank(0x626b3b);player.position.set(0,0,0);player.rotation.y=-.28;window.__garageDisplay={player,camera,scene,hangar,ground,grid};'
   );
 
   const ui = [
@@ -45,7 +45,7 @@ if (!html.includes('id="referenceHangarUI"')) {
 (async()=>{
  try {
   const {GLTFLoader}=await import('https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js?bundle');
-  const api=window.tankArenaAssets;
+  const api=window.tankArenaAssets;const display=window.__garageDisplay;
   if(!api?.sceneUrl||!api?.tankUrl) throw new Error('Пути к 3D-моделям не переданы из Electron');
   const load=url=>new Promise((resolve,reject)=>new GLTFLoader().load(url,g=>resolve(g.scene),undefined,reject));
   const [room,tank]=await Promise.all([load(api.sceneUrl),load(api.tankUrl)]);
@@ -55,12 +55,12 @@ if (!html.includes('id="referenceHangarUI"')) {
   const rb=new T.Box3().setFromObject(room),rs=rb.getSize(new T.Vector3()),rc=rb.getCenter(new T.Vector3());
   const roomScale=70/Math.max(rs.x,rs.z,1);
   room.scale.setScalar(roomScale);room.position.set(-rc.x*roomScale,-rb.min.y*roomScale,-rc.z*roomScale);
-  scene.add(room);hangar.visible=false;ground.visible=false;grid.visible=false;
+  display.scene.add(room);display.hangar.visible=false;display.ground.visible=false;display.grid.visible=false;
   const tb=new T.Box3().setFromObject(tank),ts=tb.getSize(new T.Vector3()),tc=tb.getCenter(new T.Vector3());
   const tankScale=4.2/Math.max(ts.x,ts.y,ts.z,1);
   tank.scale.setScalar(tankScale);tank.position.set(-tc.x*tankScale,-tb.min.y*tankScale,-tc.z*tankScale);
   tank.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-  player.children.forEach(o=>{o.visible=false;});player.add(tank);player.position.set(0,0,0);
+  display.player.children.forEach(o=>{o.visible=false;});display.player.add(tank);display.player.position.set(0,0,0);
   window.__tankModelsLoaded=true;
  } catch(e) { console.error('Ошибка загрузки 3D-моделей:',e);const m=document.getElementById('centerMsg');if(m){m.textContent='Ошибка загрузки 3D-моделей: '+e.message;m.style.opacity='1';} }
 })();
