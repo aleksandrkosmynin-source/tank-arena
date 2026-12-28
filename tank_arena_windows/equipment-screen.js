@@ -1,6 +1,6 @@
 (() => {
  if(document.getElementById('equipmentReferenceScreen')) return;
- const css = \`
+ const css = `
 #equipmentReferenceScreen{display:none;position:fixed;inset:0;z-index:10030;color:#fff;font:14px Arial;background:radial-gradient(ellipse at 50% 35%,#55504b9c,#14191fdd 75%);backdrop-filter:blur(8px);text-shadow:0 1px 3px #000}
 #equipmentReferenceScreen.open{display:block}
 #equipmentReferenceScreen .eq-top{height:46px;display:flex;align-items:center;padding:0 22px;gap:14px;background:#1118208c}
@@ -29,10 +29,10 @@
 #equipmentReferenceScreen .eq-switch.off{background:#626b6d}
 #equipmentReferenceScreen .eq-switch.off:after{right:auto;left:3px}
 @media(max-width:850px){#equipmentReferenceScreen .eq-tabs{top:55px;gap:5px;flex-wrap:wrap;width:95%}#equipmentReferenceScreen .eq-tab{min-width:60px;font-size:10px}#equipmentReferenceScreen .eq-wallet{top:12px;font-size:9px;gap:5px}#equipmentReferenceScreen .eq-slots{top:40%;gap:16px}#equipmentReferenceScreen .eq-slot{width:80px;height:88px}#equipmentReferenceScreen .eq-items{top:61%;gap:3px;width:98%;justify-content:center}#equipmentReferenceScreen .eq-item{width:16%;min-width:48px;height:125px;padding:24px 2px 4px}#equipmentReferenceScreen .item-icon{font-size:29px}#equipmentReferenceScreen .price{font-size:10px}}
-\`;
+`;
  const style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
  const root=document.createElement('div');root.id='equipmentReferenceScreen';
- root.innerHTML=\`
+ root.innerHTML=`
  <header class="eq-top"><button class="eq-back" id="closeEquipment">←</button><div class="eq-title">Hetzer / <span style="color:#aeb8bb;font-weight:normal">Снаряжение</span></div></header>
  <div class="eq-wallet"><span>22ч 59м 🟡</span><span>60 🟡</span><span>2 149 380 ◈</span><span>36 147 ✚</span></div>
  <nav class="eq-tabs"><div class="eq-tab">Экипаж<small>◉</small></div><div class="eq-tab">Улучшения<small>✦ 0</small></div><div class="eq-tab">Камуфляж<small>＋</small></div><div class="eq-tab active">Снаряжение<small>🧯 ◉ 🛠</small></div><div class="eq-tab">Амуниция<small>＋</small></div><div class="eq-tab">Боекомплект<small>⚒ ＋</small></div><div class="eq-tab">Оборудование<small>◉ ◇ ◉</small></div></nav>
@@ -45,7 +45,7 @@
  <div class="eq-item" draggable="true"><span class="discount">-10%</span><span class="info">ℹ</span><span class="item-icon">⚙️</span><div class="price">135 ◈</div></div>
  <div class="eq-item" draggable="true"><span class="discount">-10%</span><span class="item-icon">🧳</span><div class="price">135 ◈</div></div>
  <div class="eq-item" draggable="true"><span class="discount">-10%</span><span class="item-icon">🧯</span><div class="price">135 ◈</div></div></div>
- <div class="eq-auto"><button class="eq-switch" id="equipmentAutoFill" aria-pressed="true"></button><span>Автопополнение</span></div>\`;
+ <div class="eq-auto"><button class="eq-switch" id="equipmentAutoFill" aria-pressed="true"></button><span>Автопополнение</span></div>`;
  document.body.appendChild(root);
  const opener=[...document.querySelectorAll('#garageTools button')].find(b=>b.textContent.includes('Снаряжение'));
  opener?.addEventListener('click',()=>root.classList.add('open'));
