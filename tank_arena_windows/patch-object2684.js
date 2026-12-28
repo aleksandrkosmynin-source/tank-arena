@@ -66,9 +66,10 @@ if (!html.includes('id="referenceHangarUI"')) {
   // Оливково-зелёная палитра ангара: перекрашиваем только окружение, не модель танка.
   room.traverse(o=>{
    if(!o.isMesh)return;
-   const mats=Array.isArray(o.material)?o.material:[o.material];
+   const wasArray=Array.isArray(o.material);
+   const mats=wasArray?o.material:[o.material];
    const tag=((o.name||'')+' '+mats.map(m=>m?.name||'').join(' ')).toLowerCase();
-   o.material=mats.map(m=>{
+   const recolored=mats.map(m=>{
     if(!m)return m;
     const mat=m.clone();
     if(/floor|ground|concrete|platform/.test(tag)){
@@ -84,7 +85,7 @@ if (!html.includes('id="referenceHangarUI"')) {
     mat.needsUpdate=true;
     return mat;
    });
-   if(!Array.isArray(o.material))o.material=o.material[0];
+   o.material=wasArray?recolored:recolored[0];
   });
   display.scene.add(room);
   if(display.hangar)display.hangar.visible=false;
