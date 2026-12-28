@@ -73,13 +73,13 @@ if (!html.includes('id="referenceHangarUI"')) {
     if(!m)return m;
     const mat=m.clone();
     if(/floor|ground|concrete|platform/.test(tag)){
-     mat.color?.set('#454b40');
+     mat.color?.set('#4b5056');
      if('roughness' in mat)mat.roughness=.92;
     }else if(/ceiling|beam|metal|steel|door|frame/.test(tag)){
-     mat.color?.set('#626b5b');
+     mat.color?.set('#737a82');
      if('roughness' in mat)mat.roughness=.78;
     }else if(!/light|lamp|emiss|screen|monitor/.test(tag)){
-     mat.color?.set('#718052');
+     mat.color?.set('#92989e');
      if('roughness' in mat)mat.roughness=.86;
     }
     mat.needsUpdate=true;
@@ -109,6 +109,8 @@ if (!html.includes('id="referenceHangarUI"')) {
   const tankScale=4.2/Math.max(ts.x,ts.y,ts.z,1);
   assembledTank.scale.setScalar(tankScale);
   assembledTank.position.set(-tc.x*tankScale,-tb.min.y*tankScale,-tc.z*tankScale);
+  // Разворачиваем собранную модель целиком для правильного отображения в ангаре.
+  assembledTank.rotation.y=Math.PI;
   display.player.children.forEach(o=>{o.visible=false;});
   display.player.add(assembledTank);
   display.player.position.set(0,0,0);
