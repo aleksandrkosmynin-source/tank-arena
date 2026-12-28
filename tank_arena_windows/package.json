@@ -53,6 +53,10 @@
       {
         "from": "../Object2684.glb",
         "to": "Object2684.glb"
+      },
+      {
+        "from": "../scene (22).glb",
+        "to": "scene (22).glb"
       }
     ]
   },
