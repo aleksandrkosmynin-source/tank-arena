@@ -153,5 +153,13 @@ if (!html.includes('id="hetzerReferenceScreens"')) {
 </script>`;
   html = html.replace('</body>', updaterUi + '\n</body>');
 }
+
+/* Confirmed reference data: camouflage categories and legendary behavior. */
+if (!html.includes('id="camoTypeGuide"')) {
+  const guide = '<p id="camoTypeGuide" style="color:#d8e0e4;line-height:1.55">Типы камуфляжей: <b>обычный</b>, <b>редкий</b>, <b>эпический</b> и <b>легендарный</b>. Легендарный камуфляж предназначен для определённого танка и меняет его название в бою.</p>';
+  const anchor = '<p>Выбери камуфляж — он сразу применится к выбранному танку.</p>';
+  if (html.includes(anchor)) html = html.replace(anchor, anchor + guide);
+}
+
 fs.writeFileSync(file, html, 'utf8');
 console.log('Patched Tank Arena with the reference hangar UI; shop remains disabled.');
