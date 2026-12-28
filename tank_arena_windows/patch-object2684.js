@@ -56,7 +56,7 @@ if (!html.includes('id="referenceHangarUI"')) {
 
 /* Немецкое дерево техники: только уровни IV–X, по референсному скриншоту. */
 if (!html.includes('id="germanyTreeReference"')) {
-  const germanyTree = String.raw\`
+  const germanyTree = String.raw`
 <div id="treeOverlay"><div id="germanyTreeReference">
   <header class="gtr-head"><button id="closeTree" class="gtr-back" type="button">←</button><b>Дерево танков / Германия</b><div class="gtr-currency"><span>23ч 40м</span><span>60</span><span>2 230 130</span><span>36 147</span></div></header>
   <aside class="gtr-countries"><div>🇷🇺<small>СССР</small></div><div>🇺🇸<small>США</small></div><div class="active">🇩🇪<small>Германия</small></div><div>🇬🇧<small>Британия</small></div><div>🇯🇵<small>Япония</small></div><div>🇨🇳<small>Китай</small></div><div>🇫🇷<small>Франция</small></div><div>🇪🇺<small>Сборная Европа</small></div><div>🌐<small>Сборная нация</small></div></aside>
@@ -87,8 +87,8 @@ if (!html.includes('id="germanyTreeReference"')) {
 .gtr-levels{position:absolute;left:82px;right:0;bottom:0;height:42px;background:#111a20d9;display:flex;justify-content:space-around;align-items:center;font-weight:bold}
 @media(max-width:700px){.gtr-head{padding:10px}.gtr-currency{gap:7px;font-size:10px}.gtr-countries{width:58px}.gtr-scroll{left:58px}.gtr-levels{left:58px}}
 </style>
-\`;
-  html = html.replace(/<div id="treeOverlay">[\\s\\S]*?<div id="scopeHUD">/, germanyTree + '\\n<div id="scopeHUD">');
+`;
+  html = html.replace(/<div id="treeOverlay">[\s\S]*?<div id="scopeHUD">/, germanyTree + '\n<div id="scopeHUD">');
 }
 
 if (!html.includes('id="tankArenaUpdatePanel"')) {
