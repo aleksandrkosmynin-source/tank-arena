@@ -268,5 +268,24 @@ if (!html.includes('id="camoTypeGuide"')) {
 // Publish hangar references only after their const declarations have executed.
 html = html.replace('showGarageScene();', 'showGarageScene();window.__garageDisplay.hangar=hangar;window.__garageDisplay.ground=ground;window.__garageDisplay.grid=grid;');
 
+
+/* Перенос ангара в отдельную зону вне боевых карт. */
+html = html.replace(
+ 'function showGarageScene(){cityMap.visible=false;desertMap.visible=false;riverMap.visible=false;moonMap.visible=false;hangar.visible=true;scene.background.setHex(0x26323b);scene.fog.color.setHex(0x26323b);scene.fog.near=120;scene.fog.far=260;}',
+ 'function showGarageScene(){cityMap.visible=false;desertMap.visible=false;riverMap.visible=false;moonMap.visible=false;hangar.visible=true;hangar.position.x=1000;player.position.set(1000,0,0);camera.position.set(1010,7,17);camera.lookAt(1000,2.2,-4);scene.background.setHex(0x26323b);scene.fog.color.setHex(0x26323b);scene.fog.near=120;scene.fog.far=260;}'
+);
+html = html.replace(
+ 'function showBattleScene(){hangar.visible=false;const gravity=document.querySelector(\'#gameModeSelect\').value===\'gravity\';setMap(gravity?\'moon\':document.querySelector(\'#mapSelect\').value);}',
+ 'function showBattleScene(){hangar.visible=false;hangar.position.x=0;const gravity=document.querySelector(\'#gameModeSelect\').value===\'gravity\';setMap(gravity?\'moon\':document.querySelector(\'#mapSelect\').value);}'
+);
+html = html.replace(
+ 'room.position.set(-rc.x*roomScale,-rb.min.y*roomScale,-rc.z*roomScale);',
+ 'room.position.set(1000-rc.x*roomScale,-rb.min.y*roomScale,-rc.z*roomScale);'
+);
+html = html.replace(
+ 'const target=new THREE.Vector3(0,1.35,0);const camera=window.__garageDisplay.camera;',
+ 'const target=new THREE.Vector3(1000,1.35,0);const camera=window.__garageDisplay.camera;'
+);
+
 fs.writeFileSync(file, html, 'utf8');
 console.log('Patched Tank Arena with the reference hangar UI; shop remains disabled.');
