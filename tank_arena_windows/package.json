@@ -27,7 +27,8 @@
       "index.html",
       "icon.svg",
       "package.json",
-      "equipment-screen.js"
+      "equipment-screen.js",
+      "reference-screens.js"
     ],
     "win": {
       "target": [
