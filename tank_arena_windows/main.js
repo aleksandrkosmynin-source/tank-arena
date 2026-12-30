@@ -65,6 +65,14 @@ function createWindow() {
     } catch (error) {
       console.error('Не удалось загрузить экран снаряжения:', error);
     }
+    try {
+      const referenceUi = fs.readFileSync(path.join(__dirname, 'reference-screens.js'), 'utf8');
+      mainWindow.webContents.executeJavaScript(referenceUi).catch(error => {
+        console.error('Не удалось открыть экраны профиля и магазина:', error);
+      });
+    } catch (error) {
+      console.error('Не удалось загрузить экраны профиля и магазина:', error);
+    }
     if (pendingUpdateLink) {
       checkForUpdates();
       pendingUpdateLink = false;
