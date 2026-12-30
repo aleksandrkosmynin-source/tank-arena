@@ -14,7 +14,7 @@
  root.querySelector('#taClose').addEventListener('click',close);root.querySelector('#taBack').addEventListener('click',close);
  root.querySelector('#taCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(root.querySelector('#taName').textContent);root.querySelector('#taCopy').textContent='Скопировано';}catch(_){root.querySelector('#taCopy').textContent='Не удалось скопировать';}});
  root.querySelectorAll('[data-ta-item]').forEach(btn=>btn.addEventListener('click',()=>{root.querySelector('#taStoreStatus').textContent=btn.parentElement.querySelector('b').textContent+': отмечено в хранилище.';btn.textContent='Добавлено';btn.disabled=true;}));
- document.querySelector('.refProfile')?.addEventListener('click',()=>open('profile'));
+ const profileButton=document.querySelector('.refProfile');if(profileButton){profileButton.style.pointerEvents='auto';profileButton.style.cursor='pointer';profileButton.addEventListener('click',()=>open('profile'));}
  document.querySelectorAll('[data-ref-nav="Хранилище"]').forEach(btn=>btn.addEventListener('click',()=>open('store')));
  const shop=document.createElement('button');shop.type='button';shop.textContent='МАГАЗИН';shop.style.cssText='position:absolute;right:14px;top:48px;z-index:20;pointer-events:auto;background:#a6e53c;color:#18220d;border:0;border-radius:4px;padding:8px 12px;font-weight:bold;cursor:pointer';shop.addEventListener('click',()=>open('store'));document.getElementById('referenceHangarUI')?.appendChild(shop);
 })();
