@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - tank-arena-1.1-implementation
     paths:
       - 'tank_arena_windows/**'
       - 'Object2684.glb'
@@ -33,21 +34,8 @@ jobs:
         run: npm install
       - name: Apply game patches
         run: node patch-object2684.js
-      - name: Create GitHub Release before uploading assets
-        shell: pwsh
-        run: |
-          $version = (node -p "require('./package.json').version").Trim()
-          $tag = "v$version"
-          gh release view $tag *> $null
-          if ($LASTEXITCODE -ne 0) {
-            gh release create $tag --target $env:GITHUB_SHA --title "Tank Arena $version" --notes "Windows release of Tank Arena."
-          }
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build installer and upload updater metadata
-        run: npx electron-builder --win nsis --publish always
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build Windows installer
+        run: npx electron-builder --win nsis
       - name: Upload installer as workflow artifact
         if: always()
         uses: actions/upload-artifact@v4
